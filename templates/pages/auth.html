@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container my-4 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card mb-4" id="login-form">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Вход в аккаунт</h3>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="login-email" class="form-label">Email:</label>
+                            <input type="email" class="form-control" id="login-email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="login-password" class="form-label">Пароль:</label>
+                            <input type="password" class="form-control" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Войти</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Нет аккаунта? <a href="#" onclick="showRegisterForm()">Зарегистрироваться</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card d-none" id="register-form">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Регистрация</h3>
+                    <form id="registerForm">
+                        <div class="mb-3"><label for="reg-name" class="form-label">Имя:</label><input type="text" class="form-control" id="reg-name" required></div>
+                        <div class="mb-3"><label for="reg-email" class="form-label">Email:</label><input type="email" class="form-control" id="reg-email" required></div>
+                        <div class="mb-3"><label for="reg-phone" class="form-label">Телефон:</label><input type="tel" class="form-control" id="reg-phone" required></div>
+                        <div class="mb-3"><label for="reg-password" class="form-label">Пароль:</label><input type="password" class="form-control" id="reg-password" minlength="6" required></div>
+                        <div class="mb-3"><label for="reg-confirm-password" class="form-label">Подтвердите пароль:</label><input type="password" class="form-control" id="reg-confirm-password" required></div>
+                        <button type="submit" class="btn btn-success w-100">Зарегистрироваться</button>
+                    </form>
+                    <div class="text-center mt-3"><p>Уже есть аккаунт? <a href="#" onclick="showLoginForm()">Войти</a></p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

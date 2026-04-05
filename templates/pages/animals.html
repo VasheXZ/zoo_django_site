@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container my-4 flex-grow-1">
+<div class="row"><div class="col-12"><div class="alert alert-info mb-4"><h4 class="alert-heading">✌️ Режим перетаскивания активирован!</h4><p class="mb-0">Список животных загружается из базы данных. Вы можете менять порядок карточек и сохранять его для своего аккаунта или браузера.</p></div>
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2"><h2 class="mb-0">Обитатели нашего зоопарка</h2><button class="btn btn-outline-success" id="reset-order"><i class="fas fa-redo"></i> Сбросить порядок</button></div>
+<div class="drop-zone mb-4" id="dropZone"><p class="mb-0 text-muted">Перетащите карточку сюда, чтобы добавить животное в избранное</p></div>
+<div class="row animals-grid" id="animalsContainer"></div></div></div>
+</main>
+<button class="btn btn-success save-order-btn" id="saveOrderBtn" style="display: none;">💾 Сохранить порядок</button>
+<script>
+window.animalsData = {{ animals_json|safe }};
+window.savedAnimalsOrder = {{ saved_animals_order_json|safe }};
+window.isAnimalsOrderServerSave = {{ is_animals_order_server_save|safe }};
+</script>
+{% endblock %}
